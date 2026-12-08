@@ -24,7 +24,8 @@ This guide explains how to build **Guchho** from source, run the test suite, and
 | ---------------- | :----------: | -------------------------------------------------------------------- |
 | Windows x64      | ✅           | `*-win32-x64` (Visual Studio 18 2026), `*-win32-x64-ninja` (Ninja)   |
 | Linux x64        | ✅           | `*-linux-x64` (Ninja) + `asan-linux-x64`, `ubsan-linux-x64`          |
-| Linux ARM64      | ✅           | `*-linux-arm64` (Ninja)                                              |
+| Linux ARM64      | ✅           | `*-linux-arm64` (glibc, Ninja)                                       |
+| Linux ARM64 musl | ✅           | `*-linux-arm64-musl` (musl/Alpine, Ninja)                            |
 | macOS ARM64      | ✅           | `*-darwin-arm64` (Ninja)                                              |
 | macOS x64        | ✅           | `*-darwin-x64` (Ninja)                                                |
 | CI build         | ✅           | `ci` (inherits `release-win32-x64`, strict warnings)                  |

@@ -5,7 +5,6 @@
     "minor": 25,
     "patch": 0
   },
-
   "configurePresets": [
     {
       "name": "base",
@@ -16,15 +15,12 @@
         "CMAKE_C_STANDARD": "17",
         "CMAKE_C_STANDARD_REQUIRED": "ON",
         "CMAKE_C_EXTENSIONS": "OFF",
-
         "CMAKE_CXX_STANDARD": "20",
         "CMAKE_CXX_STANDARD_REQUIRED": "ON",
         "CMAKE_CXX_EXTENSIONS": "OFF",
-
         "BUILD_TESTING": "ON"
       }
     },
-
     {
       "name": "base-ninja",
       "hidden": true,
@@ -34,16 +30,13 @@
         "CMAKE_C_STANDARD": "17",
         "CMAKE_C_STANDARD_REQUIRED": "ON",
         "CMAKE_C_EXTENSIONS": "OFF",
-
         "CMAKE_CXX_STANDARD": "20",
         "CMAKE_CXX_STANDARD_REQUIRED": "ON",
         "CMAKE_CXX_EXTENSIONS": "OFF",
-
         "BUILD_TESTING": "ON",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
       }
     },
-
     {
       "name": "debug-win32-x64",
       "displayName": "Windows x64 Debug",
@@ -96,7 +89,6 @@
         "CMAKE_BUILD_TYPE": "MinSizeRel"
       }
     },
-
     {
       "name": "debug-linux-x64",
       "displayName": "Linux x64 Debug",
@@ -149,7 +141,6 @@
         "CMAKE_BUILD_TYPE": "MinSizeRel"
       }
     },
-
     {
       "name": "debug-linux-arm64",
       "displayName": "Linux ARM64 Debug",
@@ -202,7 +193,6 @@
         "CMAKE_BUILD_TYPE": "MinSizeRel"
       }
     },
-
     {
       "name": "debug-darwin-arm64",
       "displayName": "macOS ARM64 Debug",
@@ -259,7 +249,6 @@
         "CMAKE_OSX_ARCHITECTURES": "arm64"
       }
     },
-
     {
       "name": "debug-darwin-x64",
       "displayName": "macOS x64 Debug",
@@ -316,7 +305,6 @@
         "CMAKE_OSX_ARCHITECTURES": "x86_64"
       }
     },
-
     {
       "name": "release-freebsd-x64",
       "displayName": "FreeBSD x64 Release",
@@ -330,7 +318,6 @@
         "CMAKE_BUILD_TYPE": "Release"
       }
     },
-
     {
       "name": "release-aix-ppc64",
       "displayName": "AIX PPC64 Release",
@@ -344,7 +331,6 @@
         "CMAKE_BUILD_TYPE": "Release"
       }
     },
-
     {
       "name": "asan-linux-x64",
       "displayName": "Linux x64 ASan",
@@ -361,7 +347,6 @@
         "GUCHHO_ENABLE_UBSAN": "ON"
       }
     },
-
     {
       "name": "ci",
       "displayName": "Continuous Integration",
@@ -371,7 +356,6 @@
         "GUCHHO_WARNINGS_AS_ERRORS": "ON"
       }
     },
-
     {
       "name": "debug-win32-x64-ninja",
       "displayName": "Windows x64 Debug (Ninja)",
@@ -398,7 +382,6 @@
         "CMAKE_BUILD_TYPE": "Release"
       }
     },
-
     {
       "name": "wasm32-emscripten",
       "displayName": "WebAssembly (Emscripten)",
@@ -413,9 +396,60 @@
         "CMAKE_CXX_FLAGS": "-fexceptions",
         "CMAKE_EXE_LINKER_FLAGS": "-fexceptions -sSTACK_SIZE=16777216 -sINITIAL_MEMORY=67108864 -sALLOW_MEMORY_GROWTH -sMAXIMUM_MEMORY=4294967296 -sENVIRONMENT=node,web -sMODULARIZE -sEXPORT_ES6 -sEXPORT_NAME=createGuchho -sEXPORTED_RUNTIME_METHODS=FS,callMain,abort,UTF8ToString,ccall,cwrap -sEXPORTED_FUNCTIONS=_main,_guchho_build,_guchho_last_error,_guchho_version,_guchho_service --js-library $penv{EMSDK}/upstream/emscripten/src/lib/libnodefs.js --js-library ${sourceDir}/scripts/keep-nodefs.js -sDEFAULT_LIBRARY_FUNCS_TO_INCLUDE=guchho_keep_nodefs --post-js ${sourceDir}/scripts/nodefs-post.js"
       }
+    },
+    {
+      "name": "debug-linux-arm64-musl",
+      "displayName": "Linux ARM64 musl Debug",
+      "inherits": "base-ninja",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "release-linux-arm64-musl",
+      "displayName": "Linux ARM64 musl Release",
+      "inherits": "base-ninja",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "relwithdebinfo-linux-arm64-musl",
+      "displayName": "Linux ARM64 musl RelWithDebInfo",
+      "inherits": "base-ninja",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "minsizerel-linux-arm64-musl",
+      "displayName": "Linux ARM64 musl MinSizeRel",
+      "inherits": "base-ninja",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "MinSizeRel"
+      }
     }
   ],
-
   "buildPresets": [
     {
       "name": "debug-win32-x64",
@@ -441,7 +475,6 @@
       "configurePreset": "minsizerel-win32-x64",
       "configuration": "MinSizeRel"
     },
-
     {
       "name": "debug-linux-x64",
       "displayName": "Build Linux x64 Debug",
@@ -466,7 +499,6 @@
       "configurePreset": "minsizerel-linux-x64",
       "configuration": "MinSizeRel"
     },
-
     {
       "name": "debug-linux-arm64",
       "displayName": "Build Linux ARM64 Debug",
@@ -491,7 +523,6 @@
       "configurePreset": "minsizerel-linux-arm64",
       "configuration": "MinSizeRel"
     },
-
     {
       "name": "debug-darwin-arm64",
       "displayName": "Build macOS ARM64 Debug",
@@ -516,7 +547,6 @@
       "configurePreset": "minsizerel-darwin-arm64",
       "configuration": "MinSizeRel"
     },
-
     {
       "name": "debug-darwin-x64",
       "displayName": "Build macOS x64 Debug",
@@ -541,21 +571,18 @@
       "configurePreset": "minsizerel-darwin-x64",
       "configuration": "MinSizeRel"
     },
-
     {
       "name": "release-freebsd-x64",
       "displayName": "Build FreeBSD x64 Release",
       "configurePreset": "release-freebsd-x64",
       "configuration": "Release"
     },
-
     {
       "name": "release-aix-ppc64",
       "displayName": "Build AIX PPC64 Release",
       "configurePreset": "release-aix-ppc64",
       "configuration": "Release"
     },
-
     {
       "name": "asan-linux-x64",
       "displayName": "Build Linux x64 ASan",
@@ -568,14 +595,12 @@
       "configurePreset": "ubsan-linux-x64",
       "configuration": "Debug"
     },
-
     {
       "name": "ci",
       "displayName": "Build CI",
       "configurePreset": "ci",
       "configuration": "Release"
     },
-
     {
       "name": "debug-win32-x64-ninja",
       "displayName": "Build Windows x64 Debug (Ninja)",
@@ -590,9 +615,24 @@
       "name": "wasm32-emscripten-release",
       "displayName": "Build WebAssembly (Emscripten)",
       "configurePreset": "wasm32-emscripten"
+    },
+    {
+      "name": "debug-linux-arm64-musl",
+      "configurePreset": "debug-linux-arm64-musl"
+    },
+    {
+      "name": "release-linux-arm64-musl",
+      "configurePreset": "release-linux-arm64-musl"
+    },
+    {
+      "name": "relwithdebinfo-linux-arm64-musl",
+      "configurePreset": "relwithdebinfo-linux-arm64-musl"
+    },
+    {
+      "name": "minsizerel-linux-arm64-musl",
+      "configurePreset": "minsizerel-linux-arm64-musl"
     }
   ],
-
   "testPresets": [
     {
       "name": "debug-win32-x64",
@@ -642,7 +682,6 @@
         "stopOnFailure": true
       }
     },
-
     {
       "name": "debug-linux-x64",
       "displayName": "Test Linux x64 Debug",
@@ -703,7 +742,6 @@
         "stopOnFailure": true
       }
     },
-
     {
       "name": "debug-darwin-arm64",
       "displayName": "Test macOS ARM64 Debug",
@@ -764,7 +802,6 @@
         "stopOnFailure": true
       }
     },
-
     {
       "name": "release-freebsd-x64",
       "displayName": "Test FreeBSD x64 Release",
@@ -777,7 +814,6 @@
         "stopOnFailure": true
       }
     },
-
     {
       "name": "release-aix-ppc64",
       "displayName": "Test AIX PPC64 Release",
@@ -790,7 +826,6 @@
         "stopOnFailure": true
       }
     },
-
     {
       "name": "asan-linux-x64",
       "displayName": "Test Linux x64 ASan",
@@ -815,7 +850,6 @@
         "stopOnFailure": true
       }
     },
-
     {
       "name": "ci",
       "configurePreset": "ci",
@@ -828,7 +862,6 @@
         "noTestsAction": "error"
       }
     },
-
     {
       "name": "debug-win32-x64-ninja",
       "displayName": "Test Windows x64 Debug (Ninja)",
@@ -844,15 +877,34 @@
       "name": "release-win32-x64-ninja",
       "displayName": "Test Windows x64 Release (Ninja)",
       "configurePreset": "release-win32-x64-ninja",
-"output": {
+      "output": {
         "outputOnFailure": true
       },
       "execution": {
         "stopOnFailure": true
       }
+    },
+    {
+      "name": "debug-linux-arm64-musl",
+      "configurePreset": "debug-linux-arm64-musl",
+      "inherits": "base-test"
+    },
+    {
+      "name": "release-linux-arm64-musl",
+      "configurePreset": "release-linux-arm64-musl",
+      "inherits": "base-test"
+    },
+    {
+      "name": "relwithdebinfo-linux-arm64-musl",
+      "configurePreset": "relwithdebinfo-linux-arm64-musl",
+      "inherits": "base-test"
+    },
+    {
+      "name": "minsizerel-linux-arm64-musl",
+      "configurePreset": "minsizerel-linux-arm64-musl",
+      "inherits": "base-test"
     }
   ],
-
   "workflowPresets": [
     {
       "name": "debug-win32-x64",

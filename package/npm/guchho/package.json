@@ -1,6 +1,6 @@
 {
   "name": "guchho",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Fast build system for web applications",
   "bin": {
     "guchho": "bin/guchho.js"
@@ -57,7 +57,7 @@
   "homepage": "https://guchho.js.org",
   "peerDependencies": {
     "@guchho/test": "^0.0.2",
-    "@guchho/wasm": "1.1.0"
+    "@guchho/wasm": "1.1.1"
   },
   "peerDependenciesMeta": {
     "@guchho/test": {
@@ -68,18 +68,18 @@
     }
   },
   "optionalDependencies": {
-    "@guchho/win32-x64": "1.1.0",
-    "@guchho/darwin-arm64": "1.1.0",
-    "@guchho/linux-x64": "1.1.0",
-    "@guchho/darwin-x64": "1.1.0",
-    "@guchho/linux-arm64": "1.1.0",
-    "@guchho/linux-arm64-musl": "1.1.0",
-    "@guchho/win32-arm64": "1.1.0",
-    "@guchho/android-arm64": "1.1.0",
-    "@guchho/win32-ia32": "1.1.0",
-    "@guchho/freebsd-x64": "1.1.0",
-    "@guchho/linux-riscv64": "1.1.0",
-    "@guchho/linux-ppc64": "1.1.0",
-    "@guchho/linux-s390x": "1.1.0"
+    "@guchho/win32-x64": "1.1.1",
+    "@guchho/darwin-arm64": "1.1.1",
+    "@guchho/linux-x64": "1.1.1",
+    "@guchho/darwin-x64": "1.1.1",
+    "@guchho/linux-arm64": "1.1.1",
+    "@guchho/linux-arm64-musl": "1.1.1",
+    "@guchho/win32-arm64": "1.1.1",
+    "@guchho/android-arm64": "1.1.1",
+    "@guchho/win32-ia32": "1.1.1",
+    "@guchho/freebsd-x64": "1.1.1",
+    "@guchho/linux-riscv64": "1.1.1",
+    "@guchho/linux-ppc64": "1.1.1",
+    "@guchho/linux-s390x": "1.1.1"
   }
 }

@@ -18,6 +18,7 @@ const { after, describe, it } = require("node:test");
 
 const { cleanup, stageNodeModules, fakeBinary } = require("./helpers/workspace");
 const { BINARY_NAME } = require("./helpers/paths");
+const { getPlatformPackageKey } = require("../guchho/lib/platforms");
 
 after(cleanup);
 
@@ -204,7 +205,7 @@ describe("resolveEngine", () => {
             );
             assert.throws(
                 () => resolveEngine(),
-                new RegExp(`npm install -D @guchho/${process.platform}-${process.arch}`),
+                new RegExp(`npm install -D @guchho/${getPlatformPackageKey()}`),
                 "the error should name the native package to install"
             );
             assert.throws(

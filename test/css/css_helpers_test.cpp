@@ -1613,6 +1613,78 @@ TEST(CssHelpersMangleTransforms, TranslateXToTranslate)
     ASSERT_EQ(result[0].children->size(), 1u);
 }
 
+TEST(CssHelpersMangleTransforms, TranslateXWithVarUnchanged)
+{
+    // translateX(var(--offsets)) must keep its name: var() can expand to
+    // several comma-separated values, so translate(...) is not equivalent.
+    Token var_fn;
+    var_fn.kind = TokenType::kFunction;
+    var_fn.text = "var";
+    var_fn.children = std::make_shared<std::vector<Token>>(std::vector<Token>{
+        MakeIdent("--offsets")
+    });
+
+    Token fn;
+    fn.kind = TokenType::kFunction;
+    fn.text = "translateX";
+    fn.children = std::make_shared<std::vector<Token>>(std::vector<Token>{var_fn});
+
+    std::vector<Token> tokens = {fn};
+    auto result = css::MangleTransforms(std::move(tokens));
+    ASSERT_EQ(result.size(), 1u);
+    EXPECT_EQ(result[0].text, "translateX");
+    ASSERT_EQ(result[0].children->size(), 1u);
+    EXPECT_EQ((*result[0].children)[0].kind, TokenType::kFunction);
+    EXPECT_EQ((*result[0].children)[0].text, "var");
+}
+
+TEST(CssHelpersMangleTransforms, TranslateWithVarAndZeroUnchanged)
+{
+    // translate(var(--t), 0) must keep both arguments: dropping the trailing
+    // zero assumes var() expands to exactly one value.
+    Token var_fn;
+    var_fn.kind = TokenType::kFunction;
+    var_fn.text = "var";
+    var_fn.children = std::make_shared<std::vector<Token>>(std::vector<Token>{
+        MakeIdent("--t")
+    });
+
+    Token fn;
+    fn.kind = TokenType::kFunction;
+    fn.text = "translate";
+    fn.children = std::make_shared<std::vector<Token>>(std::vector<Token>{
+        var_fn, MakeComma(), MakeDimension("0px", 1)
+    });
+
+    std::vector<Token> tokens = {fn};
+    auto result = css::MangleTransforms(std::move(tokens));
+    ASSERT_EQ(result.size(), 1u);
+    EXPECT_EQ(result[0].text, "translate");
+    ASSERT_EQ(result[0].children->size(), 3u);
+}
+
+TEST(CssHelpersMangleTransforms, SkewXWithVarUnchanged)
+{
+    // skewX(var(--x)) has the same arity hazard as translateX(var(--x)).
+    Token var_fn;
+    var_fn.kind = TokenType::kFunction;
+    var_fn.text = "var";
+    var_fn.children = std::make_shared<std::vector<Token>>(std::vector<Token>{
+        MakeIdent("--x")
+    });
+
+    Token fn;
+    fn.kind = TokenType::kFunction;
+    fn.text = "skewX";
+    fn.children = std::make_shared<std::vector<Token>>(std::vector<Token>{var_fn});
+
+    std::vector<Token> tokens = {fn};
+    auto result = css::MangleTransforms(std::move(tokens));
+    ASSERT_EQ(result.size(), 1u);
+    EXPECT_EQ(result[0].text, "skewX");
+    ASSERT_EQ(result[0].children->size(), 1u);
+}
+
 TEST(CssHelpersMangleTransforms, ScaleEqualArgs)
 {
     // scale(2, 2) → scale(2)

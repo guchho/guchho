@@ -3,14 +3,14 @@
 const fs = require("fs");
 const path = require("path");
 
-const { PLATFORM_PACKAGES } = require("./lib/platforms");
+const { PLATFORM_PACKAGES, getPlatformPackageKey } = require("./lib/platforms");
 
 function getBinaryName() {
   return process.platform === "win32" ? "guchho.exe" : "guchho";
 }
 
 function install() {
-  const platformKey = `${process.platform}-${process.arch}`;
+  const platformKey = getPlatformPackageKey();
   const platformPkg = PLATFORM_PACKAGES[platformKey];
   const binaryName = getBinaryName();
 

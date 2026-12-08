@@ -11,7 +11,8 @@ machine you are on; there is no compile step.
 
 | Operating system | Architectures |
 | --- | --- |
-| Linux | `x64`, `arm64`, `arm`, `ia32`, `ppc64`, `s390x`, `riscv64`, `loong64`, `mips64el` |
+| Linux (glibc) | `x64`, `arm64`, `arm`, `ia32`, `ppc64`, `s390x`, `riscv64`, `loong64`, `mips64el` |
+| Linux (musl) | `arm64` (`@guchho/linux-arm64-musl`, for Alpine/musl-based systems) |
 | macOS (darwin) | `x64`, `arm64` |
 | Windows | `x64`, `arm64`, `ia32` |
 | Android | `arm64`, `arm`, `x64` |
@@ -22,8 +23,8 @@ machine you are on; there is no compile step.
 | AIX | `ppc64` |
 | SunOS | `x64` |
 
-The npm packages are named `@guchho/<os>-<arch>` - for example
-`@guchho/linux-x64` or `@guchho/darwin-arm64`. All of them are versioned in lock
+The npm packages are named `@guchho/<os>-<arch>` (or `@guchho/<os>-<arch>-<libc>` when libc matters) - for example
+`@guchho/linux-x64`, `@guchho/linux-arm64` (glibc), or `@guchho/linux-arm64-musl`. All of them are versioned in lock
 step with the main package.
 
 ## Requirements

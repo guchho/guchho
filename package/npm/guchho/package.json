@@ -56,7 +56,7 @@
   },
   "homepage": "https://guchho.js.org",
   "peerDependencies": {
-    "@guchho/test": "^0.0.1",
+    "@guchho/test": "^0.0.2",
     "@guchho/wasm": "1.1.0"
   },
   "peerDependenciesMeta": {

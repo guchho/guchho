@@ -4,12 +4,10 @@ const child_process = require("child_process");
 const path = require("path");
 const fs = require("fs");
 
-const { PLATFORM_PACKAGES } = require("./platforms");
+const { PLATFORM_PACKAGES, getPlatformPackageKey } = require("./platforms");
 
 function getPlatformKey() {
-  const platform = process.platform;
-  const arch = process.arch;
-  return `${platform}-${arch}`;
+  return getPlatformPackageKey();
 }
 
 function getBinaryName() {
@@ -50,6 +48,7 @@ function matchesPlatform(dirName, [platform, arch]) {
 
 function getBinaryPath() {
   const platformKey = getPlatformKey();
+  const hostKey = `${process.platform}-${process.arch}`;
   const binaryName = getBinaryName();
 
   // An explicit override, before anything is searched. This has to be here
@@ -131,7 +130,7 @@ function getBinaryPath() {
   throw new Error(
     `Could not find guchho binary for ${platformKey}.\n` +
       `Please install the platform-specific package:\n` +
-      `  npm install ${platformPkg || `@guchho/${platformKey}`}\n` +
+      `  npm install ${platformPkg || `@guchho/${hostKey}`}\n` +
       `Or build from source: https://github.com/guchho/guchho#readme`
   );
 }

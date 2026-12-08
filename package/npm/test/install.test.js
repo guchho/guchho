@@ -16,6 +16,7 @@ const { after, describe, it } = require("node:test");
 
 const { cleanup, runNode, stageNodeModules } = require("./helpers/workspace");
 const { BINARY_NAME, PLATFORM_KEY } = require("./helpers/paths");
+const { PLATFORM_PACKAGES } = require("../guchho/lib/platforms");
 
 after(cleanup);
 
@@ -140,6 +141,35 @@ describe("install.js", () => {
             !fs.existsSync(path.join(staged.guchhoPkg, "bin", BINARY_NAME)),
             "nothing should have been installed"
         );
+    });
+
+    it("selects the musl linux-arm64 package on musl systems", () => {
+        const staged = stageNodeModules({ platformKey: "linux-arm64-musl", withPlatform: true });
+        const muslBin = path.join(staged.project, "node_modules", "@guchho", "linux-arm64-musl", "bin", "guchho");
+        fs.writeFileSync(muslBin, "musl-binary\n");
+
+        const driver = path.join(staged.project, "pretend-musl.js");
+        fs.writeFileSync(
+            driver,
+            [
+                '"use strict";',
+                'Object.defineProperty(process, "platform", { value: "linux" });',
+                'Object.defineProperty(process, "arch", { value: "arm64" });',
+                'process.report.getReport = () => ({ header: {} });',
+                'const fs = require("fs");',
+                'const originalExists = fs.existsSync;',
+                'fs.existsSync = (p) => p === "/lib/ld-musl-aarch64.so.1" ? true : originalExists(p);',
+                `require(${JSON.stringify(path.join(staged.guchhoPkg, "install.js"))});`,
+                "",
+            ].join("\n")
+        );
+
+        const result = runNode(driver, [], { cwd: staged.project });
+        assert.equal(result.status, 0, result.stderr);
+        const installed = path.join(staged.guchhoPkg, "bin", "guchho");
+        assert.equal(fs.readFileSync(installed, "utf8"), "musl-binary\n");
+        assert.match(result.stdout, /linux-arm64-musl/);
+        assert.equal(PLATFORM_PACKAGES["linux-arm64-musl"], "@guchho/linux-arm64-musl");
     });
 
     it("leaves the shim next to the binary, because the bin entry names it", () => {

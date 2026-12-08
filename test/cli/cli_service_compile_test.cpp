@@ -639,6 +639,35 @@ function Button({ count }: ButtonProps) {
     }
 }
 
+// The playground has no JSON parser of its own: it maps its JSON language onto
+// the JavaScript stages and sends no sourcefile, so the source arrives as
+// parse-js. A JSON document is not a JavaScript program, so every dialect
+// refuses it and the JSON parser is the one that has to read it.
+TEST(CliServiceCompile, JsParseAcceptsJsonAsAFallback) {
+    const Value response = Run("parse-js", R"JSON({
+  "name": "guchho-playground",
+  "version": "1.0.0",
+  "private": true,
+  "keywords": ["bundler", "wasm"]
+}
+)JSON");
+
+    EXPECT_TRUE(ErrorOf(response).empty()) << ErrorOf(response);
+    EXPECT_TRUE(OkOf(response));
+    EXPECT_EQ(CountOf(response, "errors"), 0);
+    EXPECT_GE(NumberOf(response, "partCount"), 1);
+}
+
+// The fallback must not turn a malformed document into an answer. JSON that
+// neither the dialects nor the JSON parser can read keeps its diagnostics.
+TEST(CliServiceCompile, JsParseReportsInvalidJsonAsAFailure) {
+    const Value response = Run("parse-js", R"JSON({ "name": })JSON");
+
+    EXPECT_TRUE(ErrorOf(response).empty()) << ErrorOf(response);
+    EXPECT_FALSE(OkOf(response));
+    EXPECT_GE(CountOf(response, "errors"), 1);
+}
+
 TEST(CliServiceCompile, JsParseKeepsSyntaxErrorsWhenNoDialectParses) {
     const Value response = Run("parse-js", "const answer = ;");
 

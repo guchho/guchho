@@ -578,6 +578,19 @@ TEST(CssPrinter, MinifyDimension)
     EXPECT_EQ(result.css, "a{width:10px}");
 }
 
+TEST(CssPrinter, MinifyTransformKeepsVarFunction)
+{
+    // A var() argument can expand to several comma-separated values, so
+    // translateX(...) must not be rewritten to translate(...).
+    css::ParserOptions parse_options = MinifyParseOptions();
+    parse_options.minify_syntax = true;
+    css::PrintResult result = PrintCss(
+        "div { --offsets: 10px, 20px; transform: translateX(var(--offsets)); }",
+        MinifyPrintOptions(), parse_options);
+    EXPECT_EQ(result.css,
+              "div{--offsets: 10px, 20px;transform:translateX(var(--offsets))}");
+}
+
 // ---------------------------------------------------------------------------
 // Escaping
 // ---------------------------------------------------------------------------

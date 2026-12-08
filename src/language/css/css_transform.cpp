@@ -152,8 +152,9 @@ namespace guchho::css {
     // Simplifies CSS `transform` function tokens in-place.  The function
     // walks every token in the vector; when it finds a function token whose
     // arguments are comma-separated, it attempts to simplify it using the
-    // rules below.  Non-function tokens and functions with non-comma-separated
-    // arguments (e.g. containing `var()`) are left untouched.
+    // rules below.  Non-function tokens, functions with non-comma-separated
+    // arguments, and functions whose arguments contain `var()` are left
+    // untouched.
     //
     // Simplification categories:
     //
@@ -213,6 +214,22 @@ namespace guchho::css {
                 std::vector<Token>& args = *token.children;
                 size_t n = args.size();
                 std::string lower_text = helpers::ToLowerASCII(token.text);
+
+                // A var() argument can expand to any number of tokens, including
+                // commas, so neither the number of arguments nor their meaning is
+                // known here. Renaming the function or dropping an argument would
+                // then change the transform instead of shortening it, so the whole
+                // function is left untouched.
+                bool has_var = false;
+                for (const Token& arg : args) {
+                    if (arg.kind == TokenType::kFunction && helpers::EqualFoldASCII(arg.text, "var")) {
+                        has_var = true;
+                        break;
+                    }
+                }
+                if (has_var) {
+                    continue;
+                }
 
                 ////////////////////////////////////////////////////////////////////////////////
                 // 2D transforms

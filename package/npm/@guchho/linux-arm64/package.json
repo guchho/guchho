@@ -7,9 +7,17 @@
     "url": "git+https://github.com/guchho/guchho.git"
   },
   "license": "MIT",
-  "engines": { "node": ">=18" },
-  "keywords": ["guchho", "bundler", "build", "javascript", "typescript", "css", "html", "minifier"],
-  "os": ["linux"],
-  "cpu": ["arm64"],
-  "files": ["bin/", "README.md"]
+  "os": [
+    "linux"
+  ],
+  "cpu": [
+    "arm64"
+  ],
+  "libc": [
+    "glibc"
+  ],
+  "files": [
+    "bin/",
+    "README.md"
+  ]
 }

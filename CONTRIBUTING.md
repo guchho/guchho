@@ -791,7 +791,7 @@ gh workflow run npm-publish.yml -f type=aix-ppc64 -f dry_run=false -f test_run=t
 Publish only the main `guchho` package:
 
 ```bash
-gh workflow run npm-publish.yml -f type=guchho -f dry_run=false dry_run=true
+gh workflow run npm-publish.yml -f type=guchho -f dry_run=false
 ```
 
 Publish all platform packages and the main `guchho` package:

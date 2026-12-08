@@ -45,8 +45,11 @@ const WASM_DIR = path.join(PLATFORMS_DIR, "wasm");
 // package that differs by platform.
 const BINARY_NAME = process.platform === "win32" ? "guchho.exe" : "guchho";
 
-// The platform key this machine would install, e.g. "win32-x64".
-const PLATFORM_KEY = `${process.platform}-${process.arch}`;
+const { getPlatformPackageKey } = require("../../guchho/lib/platforms");
+
+// The platform key this machine would install, e.g. "win32-x64" or
+// "linux-arm64-musl" on musl ARM64 Linux.
+const PLATFORM_KEY = getPlatformPackageKey();
 
 // Every platform package directory, named by its own key, sorted so that a
 // failure reads the same on every machine. "@guchho/wasm" is excluded: it is

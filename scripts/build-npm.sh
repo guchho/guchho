@@ -51,9 +51,20 @@ success() {
 # Detect platform
 # ========================================
 
+is_musl_linux() {
+    if [[ -e /lib/ld-musl-aarch64.so.1 || -e /lib/ld-musl-armhf.so.1 || -e /lib/ld-musl-x86_64.so.1 ]]; then
+        return 0
+    fi
+    if command -v ldd >/dev/null 2>&1 && ldd --version 2>&1 | grep -qi musl; then
+        return 0
+    fi
+    return 1
+}
+
 detect_platform() {
     local os
     local arch
+    local libc_suffix=""
 
     case "$(uname -s)" in
         Linux*)
@@ -109,9 +120,12 @@ detect_platform() {
     esac
 
     local platform="${os}-${arch}"
+    if [[ "${platform}" == "linux-arm64" ]] && is_musl_linux; then
+        platform="linux-arm64-musl"
+    fi
 
     case "${platform}" in
-        win32-x64|linux-x64|darwin-arm64|freebsd-x64|aix-ppc64)
+        win32-x64|linux-x64|linux-arm64|linux-arm64-musl|darwin-arm64|freebsd-x64|aix-ppc64)
             echo "${platform}"
             ;;
 
@@ -136,6 +150,14 @@ platform_to_preset() {
 
         linux-x64)
             echo "release-linux-x64"
+            ;;
+
+        linux-arm64)
+            echo "release-linux-arm64"
+            ;;
+
+        linux-arm64-musl)
+            echo "release-linux-arm64-musl"
             ;;
 
         darwin-arm64)
@@ -169,7 +191,7 @@ platform_to_binary_name() {
             echo "guchho.exe"
             ;;
 
-        linux-x64|darwin-arm64|freebsd-x64|aix-ppc64)
+        linux-x64|linux-arm64|linux-arm64-musl|darwin-arm64|freebsd-x64|aix-ppc64)
             echo "guchho"
             ;;
 

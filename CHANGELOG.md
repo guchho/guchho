@@ -4,6 +4,20 @@ All notable changes to Guchho. Newest first. Full release notes live in
 [docs/release-notes](docs/release-notes/README.md); tags are on
 [GitHub](https://github.com/guchho/guchho/tags).
 
+## [Unreleased]
+
+### Fixed
+
+- `parse-js` now accepts a JSON document after every JavaScript dialect has
+  refused it, so the playground's JSON language parses valid JSON again instead
+  of reporting `parse failed`. A top-level object or array is read by the JSON
+  parser and wrapped like a JSON module; a source that is not JSON keeps its
+  JavaScript diagnostics.
+- CSS minification no longer rewrites `translateX(...)` to `translate(...)` or
+  `skewX(...)` to `skew(...)` when an argument is a `var()`. A custom property
+  can expand to several comma-separated values, so renaming the function or
+  dropping an argument would change the transform instead of shortening it.
+
 ## [1.1.0] - 2026-11-20
 
 ### Added

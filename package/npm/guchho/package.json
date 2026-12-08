@@ -73,6 +73,7 @@
     "@guchho/linux-x64": "1.1.0",
     "@guchho/darwin-x64": "1.1.0",
     "@guchho/linux-arm64": "1.1.0",
+    "@guchho/linux-arm64-musl": "1.1.0",
     "@guchho/win32-arm64": "1.1.0",
     "@guchho/android-arm64": "1.1.0",
     "@guchho/win32-ia32": "1.1.0",

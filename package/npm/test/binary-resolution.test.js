@@ -20,6 +20,7 @@ const { after, describe, it } = require("node:test");
 
 const { cleanup, stageNodeModules, fakeBinary, findBuiltBinary, skipWithoutBinary } = require("./helpers/workspace");
 const { BINARY_NAME } = require("./helpers/paths");
+const { getPlatformPackageKey } = require("../guchho/lib/platforms");
 
 // spawnSync rather than the asynchronous spawn: the shim's whole job is to end
 // the process, and a test that awaited a promise would be waiting for something
@@ -47,10 +48,58 @@ describe("getPlatformKey", () => {
     it("is the platform and the architecture, joined the way the table spells them", () => {
         const { getPlatformKey } = loadMain(stageNodeModules());
 
-        assert.equal(getPlatformKey(), `${process.platform}-${process.arch}`);
-        // Digits on both sides of the dash: Node's platforms include "win32"
-        // and "sunos", and its architectures include "x64" and "arm64".
-        assert.match(getPlatformKey(), /^[a-z0-9]+-[a-z0-9]+$/);
+        assert.equal(getPlatformKey(), getPlatformPackageKey());
+        // Digits/hyphens: most keys are "platform-arch", linux-arm64-musl adds a libc suffix.
+        assert.match(getPlatformKey(), /^[a-z0-9]+-[a-z0-9]+(?:-[a-z0-9]+)?$/);
+    });
+
+    it("selects linux-arm64-musl on musl Linux ARM64", () => {
+        const staged = stageNodeModules();
+        const { getPlatformKey } = loadMain(staged);
+
+        const realPlatform = Object.getOwnPropertyDescriptor(process, "platform");
+        const realArch = Object.getOwnPropertyDescriptor(process, "arch");
+        const realReport = process.report && process.report.getReport;
+        Object.defineProperty(process, "platform", { value: "linux", configurable: true });
+        Object.defineProperty(process, "arch", { value: "arm64", configurable: true });
+        if (process.report) {
+            process.report.getReport = () => ({ header: {} });
+        }
+        const originalExists = fs.existsSync;
+        fs.existsSync = (p) => p === "/lib/ld-musl-aarch64.so.1" ? true : originalExists(p);
+        try {
+            assert.equal(getPlatformKey(), "linux-arm64-musl");
+        } finally {
+            fs.existsSync = originalExists;
+            if (process.report && realReport) {
+                process.report.getReport = realReport;
+            }
+            Object.defineProperty(process, "platform", realPlatform);
+            Object.defineProperty(process, "arch", realArch);
+        }
+    });
+
+    it("keeps linux-arm64 on glibc Linux ARM64", () => {
+        const staged = stageNodeModules();
+        const { getPlatformKey } = loadMain(staged);
+
+        const realPlatform = Object.getOwnPropertyDescriptor(process, "platform");
+        const realArch = Object.getOwnPropertyDescriptor(process, "arch");
+        const realReport = process.report && process.report.getReport;
+        Object.defineProperty(process, "platform", { value: "linux", configurable: true });
+        Object.defineProperty(process, "arch", { value: "arm64", configurable: true });
+        if (process.report) {
+            process.report.getReport = () => ({ header: { glibcVersionRuntime: "2.39" } });
+        }
+        try {
+            assert.equal(getPlatformKey(), "linux-arm64");
+        } finally {
+            if (process.report && realReport) {
+                process.report.getReport = realReport;
+            }
+            Object.defineProperty(process, "platform", realPlatform);
+            Object.defineProperty(process, "arch", realArch);
+        }
     });
 });
 

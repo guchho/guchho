@@ -24,6 +24,7 @@ const SUPPORTED_PLATFORMS = [
     "darwin-x64",
     "freebsd-x64",
     "linux-arm64",
+    "linux-arm64-musl",
     "linux-ppc64",
     "linux-riscv64",
     "linux-s390x",

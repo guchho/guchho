@@ -1060,6 +1060,33 @@ namespace guchho::cli {
                 return Attempt{std::move(attempt_ast), attempt_ok, attempt_log.done()};
             };
 
+            // JSON is a JavaScript-family source to a caller — the playground
+            // sends it through parse-js with no sourcefile — but a JSON document
+            // is not a JavaScript program: a top-level object is a block, and a
+            // quoted key followed by a colon is not a statement. So it is tried
+            // only after every JavaScript dialect has refused the source. The
+            // parsed value is wrapped with LazyExportAST, the same step a build
+            // takes for a JSON module, so the answer has the parts and symbols a
+            // parse-js response is made of.
+            auto attempt_json = [&]() {
+                logger::Log json_log = NewCollectingLog();
+                config::Options options;
+                options.MinifyWhitespace = minify_whitespace;
+                options.MinifySyntax = minify_syntax;
+                options.MinifyIdentifiers = minify_identifiers;
+                const logger::Source source = MakeSource(*text, name);
+                javascript::JSONOptions json_options;
+                json_options.unsupported_js_features = options.UnsupportedJSFeatures;
+                auto [expr, json_ok] =
+                    javascript::Parser::ParseJSON(json_log, source, json_options);
+                if (!json_ok) {
+                    return Attempt{javascript::AST{}, false, json_log.done()};
+                }
+                javascript::AST ast = javascript::LazyExportAST(
+                    json_log, source, javascript::OptionsFromConfig(&options), std::move(expr), nullptr);
+                return Attempt{std::move(ast), true, json_log.done()};
+            };
+
             const bool explicit_dialect =
                 request.Find("typescript") != nullptr || request.Find("jsx") != nullptr;
             const bool typescript_name =
@@ -1099,6 +1126,17 @@ namespace guchho::cli {
                                 chosen = std::move(tsx);
                             }
                         }
+                    }
+                }
+
+                // None of the JavaScript dialects accepted the source. A JSON
+                // document is the likely reason, and the JSON parser is the only
+                // one that can read it. A source that is not JSON fails here too,
+                // and the JavaScript diagnostics are then kept untouched.
+                if (!acceptable(chosen)) {
+                    Attempt json = attempt_json();
+                    if (acceptable(json)) {
+                        chosen = std::move(json);
                     }
                 }
             }

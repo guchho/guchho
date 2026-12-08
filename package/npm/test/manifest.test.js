@@ -183,7 +183,7 @@ describe("guchho/package.json", () => {
     });
 
     it("offers the test runner as an optional peer, not a dependency", () => {
-        assert.equal(manifest.peerDependencies["@guchho/test"], "^0.0.1");
+        assert.equal(manifest.peerDependencies["@guchho/test"], "^0.0.2");
         assert.equal(manifest.peerDependenciesMeta["@guchho/test"].optional, true);
         assert.ok(
             !manifest.dependencies || manifest.dependencies["@guchho/test"] === undefined,

@@ -886,23 +886,47 @@
     },
     {
       "name": "debug-linux-arm64-musl",
+      "displayName": "Test Linux ARM64 musl Debug",
       "configurePreset": "debug-linux-arm64-musl",
-      "inherits": "base-test"
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "stopOnFailure": true
+      }
     },
     {
       "name": "release-linux-arm64-musl",
+      "displayName": "Test Linux ARM64 musl Release",
       "configurePreset": "release-linux-arm64-musl",
-      "inherits": "base-test"
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "stopOnFailure": true
+      }
     },
     {
       "name": "relwithdebinfo-linux-arm64-musl",
+      "displayName": "Test Linux ARM64 musl RelWithDebInfo",
       "configurePreset": "relwithdebinfo-linux-arm64-musl",
-      "inherits": "base-test"
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "stopOnFailure": true
+      }
     },
     {
       "name": "minsizerel-linux-arm64-musl",
+      "displayName": "Test Linux ARM64 musl MinSizeRel",
       "configurePreset": "minsizerel-linux-arm64-musl",
-      "inherits": "base-test"
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "stopOnFailure": true
+      }
     }
   ],
   "workflowPresets": [

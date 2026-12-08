@@ -49,7 +49,7 @@ Publish is manual-only through `.github/workflows/npm-publish.yml`:
 gh workflow run npm-publish.yml -f type=win32-x64 -f dry_run=true
 ```
 
-- `type` accepts a platform (`linux-x64`, `linux-arm64`, `win32-x64`,
+- `type` accepts a platform (`linux-x64`, `linux-arm64`, `linux-arm64-musl`, `win32-x64`,
   `win32-arm64`, `darwin-arm64`, `aix-ppc64`), `guchho` (main package only),
   or `all`. `aix-ppc64` requires a self-hosted runner labelled
   `self-hosted`, `aix`, `ppc64`.

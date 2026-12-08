@@ -64,11 +64,20 @@ describe("the platform table", () => {
             const manifest = readManifest(path.join(PLATFORMS_DIR, key));
             assert.ok(manifest, `${key} has no package.json`);
 
-            const [keyOs, cpu] = key.split("-");
+            const parts = key.split("-");
+            const keyOs = parts[0];
+            const cpu = parts[1];
+            const libc = parts[2];
             const os = NODE_PLATFORM[keyOs] || keyOs;
 
             assert.deepEqual(manifest.os, [os], `${key} declares os ${JSON.stringify(manifest.os)}, not [${os}]`);
             assert.deepEqual(manifest.cpu, [cpu], `${key} declares cpu ${JSON.stringify(manifest.cpu)}`);
+            if (libc) {
+                assert.deepEqual(manifest.libc, [libc], `${key} declares libc ${JSON.stringify(manifest.libc)}, not [${libc}]`);
+            } else if (manifest.libc !== undefined) {
+                // Packages without a libc suffix may still declare one (e.g. linux-arm64 => glibc).
+                assert.ok(Array.isArray(manifest.libc) && manifest.libc.length > 0, `${key} has invalid libc field`);
+            }
         }
     });
 
@@ -76,7 +85,8 @@ describe("the platform table", () => {
         // The one that cannot be caught by reading the table: if Node reported
         // a platform or architecture the table has no entry for, install would
         // warn on a working machine.
-        const here = `${process.platform}-${process.arch}`;
+        const { getPlatformPackageKey } = require("../guchho/lib/platforms");
+        const here = getPlatformPackageKey();
         assert.ok(
             PLATFORM_PACKAGES[here],
             `this machine is "${here}", which the table does not know`

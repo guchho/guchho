@@ -395,11 +395,29 @@ std::vector<ConfigEntry> PackageConfigFields(std::string_view ext)
     };
 }
 
-// The config written for a JavaScript runtime: an ES module carrying the same
-// fields as the loader accepts from a .js config file. The layout is fixed —
-// one field per line, trailing commas — so that the tests that diff the two
-// formats and the tests that diff two runs can rely on byte-for-byte equality.
+// The config written for a JavaScript runtime: a CommonJS module carrying the
+// same fields as the loader accepts from a .js config file. The layout is
+// fixed — one field per line, trailing commas — so that the tests that diff the
+// two formats and the tests that diff two runs can rely on byte-for-byte
+// equality. CommonJS rather than ESM so the file loads under Node's default
+// ".js" module mode (no "type":"module" package.json required).
 std::string RenderConfigJavaScript(const std::vector<ConfigEntry>& fields)
+{
+    std::string out = "module.exports = {\n"
+                      "  build: {\n";
+    for (const ConfigEntry& field : fields) {
+        out += "    ";
+        out += field.key;
+        out += ": ";
+        out += field.quote ? "'" + field.value + "'" : std::string(field.value);
+        out += ",\n";
+    }
+    out += "  },\n"
+           "};\n";
+    return out;
+}
+
+std::string RenderConfigJavaScriptEsm(const std::vector<ConfigEntry>& fields)
 {
     std::string out = "export default {\n"
                       "  build: {\n";
@@ -436,11 +454,14 @@ std::string RenderConfigJson(const std::vector<ConfigEntry>& fields)
     return out;
 }
 
-// Renders the fields in the format a request asks for.
-std::string RenderConfig(ProjectConfig config, const std::vector<ConfigEntry>& fields)
+// Renders the fields in the format a request asks for. Plugin scaffolds emit a
+// "type":"module" package.json, so their JS config must use ESM syntax.
+std::string RenderConfig(ProjectConfig config, ProjectType type,
+                         const std::vector<ConfigEntry>& fields)
 {
-    return config == ProjectConfig::kJson ? RenderConfigJson(fields)
-                                          : RenderConfigJavaScript(fields);
+    if (config == ProjectConfig::kJson) return RenderConfigJson(fields);
+    return type == ProjectType::kPlugin ? RenderConfigJavaScriptEsm(fields)
+                                        : RenderConfigJavaScript(fields);
 }
 
 // The one source file of a library: an export, so that importing the built
@@ -639,7 +660,7 @@ FileList BuildFileList(const ScaffoldRequest& req)
         req.type == ProjectType::kApp ? AppConfigFields()
                                       : PackageConfigFields(ext);
     const std::string config_name = std::string(ConfigFileName(req.config));
-    const std::string config_text = RenderConfig(req.config, config_fields);
+    const std::string config_text = RenderConfig(req.config, req.type, config_fields);
 
     switch (req.type) {
         case ProjectType::kApp:

@@ -19,7 +19,7 @@ const path = require("node:path");
 const { after, describe, it } = require("node:test");
 
 const { cleanup, stageNodeModules, fakeBinary, findBuiltBinary, skipWithoutBinary } = require("./helpers/workspace");
-const { BINARY_NAME } = require("./helpers/paths");
+const { BINARY_NAME, PLATFORM_KEY } = require("./helpers/paths");
 const { getPlatformPackageKey } = require("../guchho/lib/platforms");
 
 // spawnSync rather than the asynchronous spawn: the shim's whole job is to end
@@ -159,7 +159,7 @@ describe("getBinaryPath", () => {
         const staged = stageNodeModules();
         const { root, project } = staged;
         const platformBin = path.join(
-            project, "node_modules", "@guchho", `${process.platform}-${process.arch}`, "bin", BINARY_NAME
+            project, "node_modules", "@guchho", PLATFORM_KEY, "bin", BINARY_NAME
         );
         fs.rmSync(platformBin);
 

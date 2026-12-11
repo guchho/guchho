@@ -30,8 +30,6 @@ jobs:
           mkdir -p "$RUNNER_TEMP/guchho-test"
           cd "$RUNNER_TEMP/guchho-test"
           npm init -y
-          # npm init writes "type": "commonjs", but guchho.config.js is ESM.
-          npm pkg set type=module
           npm install --no-audit --no-fund guchho@latest
 
       - name: CLI responds
